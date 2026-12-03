@@ -1,6 +1,8 @@
 # Critical 1D Fractional Lieb–Thirring Constants (`ARXM-30154`, Section 5.3)
 
 [![Verify Lean 4](https://github.com/sntntHb/fractional-lieb-thirring-critical-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/fractional-lieb-thirring-critical-lean4/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24776965.svg)](https://doi.org/10.5281/zenodo.24776965)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24776964.svg)](https://doi.org/10.5281/zenodo.24776964)
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
