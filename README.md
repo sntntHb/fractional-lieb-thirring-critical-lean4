@@ -2,6 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![unsolved-science PR #4163](https://img.shields.io/badge/unsolved--science-PR%20%234163-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4163)
 
 This repository resolves the critical one-dimensional fractional Lieb–Thirring one-particle constant question in Section 5.3 (*Lieb–Thirring inequalities for powers of the Laplacian*, lines 1025–1028) of Rupert L. Frank, *The Lieb–Thirring inequalities: Recent results and open problems* ([arXiv:2007.09326v1](https://arxiv.org/abs/2007.09326v1)):
 
