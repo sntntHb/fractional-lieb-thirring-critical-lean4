@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or proof, please cite it using the metadata from this file."
+title: "Resolution of the Critical 1D Fractional Lieb-Thirring One-Particle Question (arXiv:2007.09326v1, Section 5.3)"
+authors:
+  - alias: "sntntHb"
+repository-code: "https://github.com/sntntHb/fractional-lieb-thirring-critical-lean4"
+license: MIT
+date-released: "2026-12-03"
+keywords:
+  - "Lieb-Thirring inequality"
+  - "fractional Laplacian"
+  - "one-particle constant"
+  - "spectral theory"
+  - "Lean 4"
+  - "ARXM-30154"

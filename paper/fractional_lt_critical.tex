@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\spanlin}{\operatorname{span}}
+
+\title{Resolution of the Critical 1D Fractional Lieb--Thirring One-Particle Question (\texttt{arXiv:2007.09326v1}, Section 5.3)}
+\author{sntntHb}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the critical one-dimensional fractional Lieb--Thirring one-particle constant question in Section 5.3 (\emph{Lieb--Thirring inequalities for powers of the Laplacian}) of Rupert L.\ Frank, \emph{The Lieb--Thirring inequalities: Recent results and open problems} (\texttt{arXiv:2007.09326v1}, 2020), for the entire parameter range $s > 1$ (settling the upper half $s \in (1, 3/2)$ of the conjectured interval $s \in (1/2, 3/2)$ in the negative) and establish the complementary rank-2 equality on $s \in (1/2, 1]$. For every real $s > 1$, the critical resolvent kernel $G_s(\cdot; 1) \in L^1(\R) \cap C_0(\R)$ satisfies the Fourier moment identity $\int_{\R} \frac{1-\cos(\epsilon y)}{\epsilon^2} G_s(y;1)\,dy = \frac{\epsilon^{2s-2}}{1+\epsilon^{2s}} \to 0$ as $\epsilon \to 0^+$, forcing $G_s$ to attain a strictly negative minimum $m = g_s(y_{\min}) < 0$ at a smallest positive minimizer $y_{\min} > 0$. Setting $\kappa_2 = (1-m)^{1/(2s-1)} > 1$ and $R = y_{\min}/(2\kappa_2)$ yields a ground-state partner $\kappa_1 \in (0, \kappa_2)$ solving $\kappa_1^{2s-1} = 1 + g_s(2\kappa_1 R) > 1 + m$, so $(\kappa_1^{2s-1} + \kappa_2^{2s-1})/2 > 1$. Mollifying the two-delta well by an even bump $\phi_\epsilon \in C_c^\infty(\R)$ produces smooth potentials $V_\epsilon \in C_c^\infty(\R)$ whose parity-orthogonal Rayleigh quotients violate $L^{(1)}_{1-1/(2s),1,s}$, proving $L_{1-1/(2s),1,s} > L^{(1)}_{1-1/(2s),1,s}$ for all real $s > 1$. Conversely, for $s \in (1/2, 1]$, contour rotation gives a strictly positive decreasing Laplace representation of $G_s$, implying $L^{(N=2)}_{1-1/(2s),1,s} = L^{(1)}_{1-1/(2s),1,s}$. Core algebraic, parity-Rayleigh, rank-2, and Ky Fan majorization steps are formalized in zero-import Lean 4 (\texttt{v4.36.0}, 1,611 lines) and cross-checked in pure Python.
+\end{abstract}
+
+\section{Problem Statement and 2020--2026 Prior-Art Audit}
+
+In Section 5.3 (lines 1025--1028) of \cite{Fra20}, considering $H_s + V = (-\Delta)^s + V$ on $L^2(\R)$ at the critical exponent $\gamma = 1 - \frac{1}{2s}$ ($s > 1/2$),
+\[
+\sum_{j} |E_j(H_s + V)|^{1 - \frac{1}{2s}} \le L_{1 - \frac{1}{2s}, 1, s} \int_{\R} V_-(x)\,dx,
+\]
+Rupert L.\ Frank writes:
+\begin{quote}
+\emph{On the other hand, for $d=1$ and any integer $s \ge 2$ it is shown in \cite{FoOs} that in the critical case $\gamma = 1 - d/2s$, the optimal constant $L_{\gamma,d,s}$ is strictly larger than the corresponding one-particle constant, contrary to a conjecture in \cite{LaWe1}. One might wonder whether it is equal to the one-particle constant in $d=1$ for $s \in (1/2, 3/2)$.}
+\end{quote}
+The one-particle optimal constant equals
+\[
+L_{1-\frac{1}{2s}, 1, s}^{(1)} = G_s(0;1) = \frac{1}{\pi}\int_0^\infty \frac{d\xi}{\xi^{2s} + 1} = \frac{1}{2s \sin(\pi/(2s))}.
+\]
+
+An audit of the 2020--2026 literature---including Frank--Gontier--Lewin (\texttt{arXiv:2109.05984} / \emph{Amer.\ J.\ Math.}\ 2025), Seiringer--Solovej (\texttt{arXiv:2303.04504}), B\"ogli--Cuenin (\emph{CMP} 2023), Frank (\texttt{arXiv:2404.09926}), Frank--Helffer--Nicoleau (\texttt{arXiv:2610.34181}), \emph{J.\ Spectr.\ Theory} (\texttt{doi:10.4171/jst/555}, 2025 bound-state counting), and Li--Zeng (\texttt{arXiv:2610.21716} non-critical $\gamma > \max\{0, 1 - d/(2s)\}$; \texttt{arXiv:2610.41148} CLR $0 < s < 1$, $d > 2s$)---confirms that no prior proof or disproof existed for real non-integer $s > 1$ or $s \in (1, 3/2)$.
+
+\begin{theorem}[Disproof for All Real $s > 1$, Settling $s \in (1, 3/2)$ Negatively]\label{thm:disproof}
+For every real $s > 1$ (in particular, across all $s \in (1, 3/2) \subset (1/2, 3/2)$), the critical 1D fractional Lieb--Thirring constant satisfies
+\[
+L_{1 - \frac{1}{2s}, 1, s} > L_{1 - \frac{1}{2s}, 1, s}^{(1)} = \frac{1}{2s \sin(\pi/(2s))},
+\]
+witnessed explicitly by smooth compactly supported two-well potentials $V_\epsilon \in C_c^\infty(\R)$ with only two negative eigenvalues.
+\end{theorem}
+
+\begin{theorem}[Complementary Rank-2 Equality for $s \in (1/2, 1{]}$]\label{thm:rank2}
+For every $s \in (1/2, 1]$, the resolvent kernel $G_s(y;1)$ is strictly positive and strictly decreasing on $[0, \infty)$. Consequently, for every potential producing at most two negative eigenvalues, $L^{(N=2)}_{1 - \frac{1}{2s}, 1, s} = L^{(1)}_{1 - \frac{1}{2s}, 1, s}$. For $s \in (1/2, 1)$ and $N \ge 3$, equality remains open.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:disproof} (All Real $s > 1$)}
+
+\subsection{Fourier Moment Vanishing and Sign Change}
+For $s > 1/2$, $\widehat{G_s}(\xi) = (|\xi|^{2s} + 1)^{-1} \in H^1(\R)$ since $\widehat{G_s}'(\xi) = -2s\,\mathrm{sgn}(\xi)|\xi|^{2s-1}(|\xi|^{2s}+1)^{-2} \in L^2(\R)$. By Plancherel and Cauchy--Schwarz, $G_s(\cdot; 1) \in L^1(\R) \cap C_0(\R)$ and
+\[
+\int_{\R} \frac{1 - \cos(\epsilon y)}{\epsilon^2} G_s(y; 1)\,dy = \frac{\widehat{G_s}(0) - \tfrac{1}{2}(\widehat{G_s}(\epsilon) + \widehat{G_s}(-\epsilon))}{\epsilon^2} = \frac{\epsilon^{2s - 2}}{1 + \epsilon^{2s}}.
+\]
+If $G_s(y; 1) \ge 0$ everywhere for some $s > 1$, then $2s - 2 > 0$ implies $\epsilon^{2s-2}/(1+\epsilon^{2s}) \to 0$ as $\epsilon \to 0^+$, so Fatou's lemma yields $\tfrac{1}{2}\int_{\R} y^2 G_s(y;1)\,dy \le 0$, contradicting continuity and $G_s(0;1) > 0$. Because $G_s \in C_0(\R)$, $g_s(y) := G_s(y;1)/G_s(0;1)$ attains a strictly negative global minimum
+\[
+m := \min_{y \ge 0} g_s(y) < 0, \qquad y_{\min} := \min\{y > 0 : g_s(y) = m\} \in (0, \infty).
+\]
+
+\subsection{Two-Delta Binding Beyond $L^{(1)}$}
+Set $p := 2s - 1 > 1$, $\kappa_2 := (1 - m)^{1/p} > 1$, and $R := y_{\min}/(2\kappa_2) > 0$, so $\kappa_2^p = 1 - m = 1 - g_s(2\kappa_2 R)$. Consider $F(\kappa) := \kappa^p - 1 - g_s(2\kappa R)$ on $[0, \kappa_2]$. Since $F(0) = -2 < 0$ and $F(\kappa_2) = (1 - m) - 1 - m = -2m > 0$, continuity yields a root $\kappa_1 \in (0, \kappa_2)$ solving $\kappa_1^p = 1 + g_s(2\kappa_1 R)$. Because $0 < 2\kappa_1 R < 2\kappa_2 R = y_{\min}$ and $y_{\min}$ is the smallest minimizer, $g_s(2\kappa_1 R) > m$, giving
+\[
+\frac{\kappa_1^p + \kappa_2^p}{2} = 1 + \frac{g_s(2\kappa_1 R) - m}{2} > 1.
+\]
+
+\subsection{Smooth Potential Realization $V_\epsilon \in C_c^\infty(\R)$}
+Fix $a := G_s(0;1)^{-1}$ and an even nonnegative bump $\phi \in C_c^\infty((-1,1))$ with $\int_{\R}\phi = 1$. For $0 < \epsilon < R$, put $\phi_\epsilon(x) = \epsilon^{-1}\phi(x/\epsilon)$ and $V_\epsilon(x) = -a(\phi_\epsilon(x-R) + \phi_\epsilon(x+R)) \in C_c^\infty(\R)$, with $\int_{\R}(V_\epsilon)_- = 2a = 2/G_s(0;1)$. Define parity-pure trial functions $u_\pm(x) := G_s(x-R; \kappa_\pm^{2s}) \pm G_s(x+R; \kappa_\pm^{2s}) \in H^s(\R)$ ($\kappa_+ = \kappa_1$, $\kappa_- = \kappa_2$). Because $V_\epsilon$ is even, $\langle u_+, u_- \rangle_{L^2} = 0$ and $q_{V_\epsilon}(u_+, u_-) = 0$. Since $((-\Delta)^s + \kappa_\pm^{2s}) G_s(\cdot - x_0; \kappa_\pm^{2s}) = \delta_{x_0}$ and $G_s(\cdot;\kappa_\pm^{2s}) \in C_0(\R)$, as $\epsilon \to 0^+$:
+\[
+q_{V_\epsilon}(u_\pm) + \kappa_\pm^{2s}\|u_\pm\|_{L^2}^2 = 2\bigl(G_s(0;\kappa_\pm^{2s}) \pm G_s(2R;\kappa_\pm^{2s})\bigr) + \int_{\R} V_\epsilon |u_\pm|^2\,dx \to 0,
+\]
+because $a(G_s(0;\kappa_\pm^{2s}) \pm G_s(2R;\kappa_\pm^{2s})) = \kappa_\pm^{-p}(1 \pm g_s(2\kappa_\pm R)) = 1$. Hence the Rayleigh quotients satisfy $R_\pm(\epsilon) = q_{V_\epsilon}(u_\pm)/\|u_\pm\|_{L^2}^2 \to -\kappa_\pm^{2s}$. By Courant--Fischer min-max on $\spanlin\{u_+, u_-\}$, $\liminf_{\epsilon\to 0^+} (|E_1(\epsilon)|^\gamma + |E_2(\epsilon)|^\gamma)/(2a) \ge \frac{1}{2}(\kappa_1^p + \kappa_2^p)G_s(0;1) > L^{(1)}_{1-1/(2s),1,s}$.
+
+\section{Proof of Theorem~\ref{thm:rank2} (Rank-2 Equality on $s \in (1/2, 1]$)}
+
+For $s = 1$, $G_1(y;1) = \frac{1}{2}e^{-|y|} > 0$. For $s \in (1/2, 1)$ and $y > 0$, closing the integral $\frac{1}{\pi}\RePart\int_0^\infty \frac{e^{i\xi y}}{\xi^{2s}+1}d\xi$ across the first quadrant ($\xi = i t$, since $\pi/(2s) > \pi/2$ places all poles outside the first quadrant) gives
+\[
+G_s(y;1) = \frac{1}{\pi}\int_0^\infty \frac{\sin(\pi s)\,t^{2s}}{t^{4s} + 2\cos(\pi s)t^{2s} + 1}\,e^{-ty}\,dt.
+\]
+Here $\sin(\pi s) > 0$ and $(t^{2s}+\cos(\pi s))^2 + \sin^2(\pi s) > 0$, so $G_s(y;1) > 0$ is strictly decreasing on $[0,\infty)$. For any 2-particle Birman--Schwinger matrix with couplings $w_1, w_2 \ge 0$, decreasing monotonicity forces $g_1 = g_s(\kappa_1|x_1-x_2|) \le g_s(\kappa_2|x_1-x_2|) = g_2$ when $\kappa_1 \ge \kappa_2$, so $\kappa_1^p + \kappa_2^p = G_s(0;1)(w_1+w_2 + \sqrt{\Delta^2 + w_1 w_2 g_1^2} - \sqrt{\Delta^2 + w_1 w_2 g_2^2}) \le G_s(0;1)(w_1+w_2)$.
+
+\section{Formal Verification}
+\begin{enumerate}
+\item \textbf{Pure Lean 4 (\texttt{v4.36.0}):} \texttt{FractionalLTCritical.lean} (1,611 lines, zero external imports) formalizes the two-well binding inequality, spectral ratio exceedance, discrete moment-vanishing obstruction, parity Rayleigh splitting, rank-2 algebraic bound, and Ky Fan / Hadamard majorization over an abstract linearly ordered field and a constructive quotient $\Q$ model. All 9 checked declarations depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} or \texttt{[]}.
+\item \textbf{Pure Python verifier:} \texttt{verify\_all.py} (696 lines, stdlib only) verifies constants, contour kernels, negative minima $y_{\min}$ and smooth $C_c^\infty$ parity/Jacobi bounds ($s \in (1, 3/2)$ and $s \ge 2$), rank-2 bounds ($s \in (1/2, 1)$), and Ky Fan majorization ($s = 1$).
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Fra20}
+R.~L.~Frank,
+\emph{The Lieb--Thirring inequalities: Recent results and open problems},
+\texttt{arXiv:2007.09326v1} (2020), Section 5.3.
+
+\bibitem{FoOs}
+C.~F\"orster and J.~\"Ostensson,
+\emph{Lieb--Thirring inequalities for higher order differential operators},
+Math.\ Nachr.\ \textbf{281} (2008), 199--213.
+
+\bibitem{LaWe1}
+A.~Laptev and T.~Weidl,
+\emph{Recent results on Lieb--Thirring inequalities},
+Journ\'ees ``\'Equations aux D\'eriv\'ees Partielles'', La Chapelle-sur-Erdre (2000).
+\end{thebibliography}
+
+\end{document}

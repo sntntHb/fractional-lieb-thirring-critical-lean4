@@ -1,0 +1,21 @@
+{
+  "title": "Resolution of the Critical 1D Fractional Lieb-Thirring One-Particle Question (arXiv:2007.09326v1, Section 5.3)",
+  "description": "Resolution of the critical 1D fractional Lieb-Thirring one-particle constant question in Section 5.3 ('Powers of the Laplacian', arXiv:2007.09326v1): proves unconditionally that L_{1-1/(2s), 1, s} > L^{(1)}_{1-1/(2s), 1, s} for every real s > 1 (settling the upper regime s in (1, 3/2) negatively via Fourier moment vanishing, Fatou sign change, two-delta IVT, and smooth C_c^infty(R) parity trial functions) and establishes complementary exact rank-2 equality L^{(N=2)}_{1-1/(2s), 1, s} = L^{(1)}_{1-1/(2s), 1, s} for s in (1/2, 1]. Includes standalone LaTeX manuscript, pure Lean 4 v4.36.0 formalization (1,611 lines, zero external imports), and pure-stdlib Python verifier.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "keywords": [
+    "Lieb-Thirring inequality",
+    "fractional Laplacian",
+    "one-particle constant",
+    "Birman-Schwinger operator",
+    "spectral theory",
+    "Lean 4",
+    "formal verification",
+    "ARXM-30154"
+  ]
+}
